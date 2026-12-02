@@ -47,6 +47,18 @@ def test_registration_validation(client, body):
     assert client.post('/auth/register', json=body).status_code == 422
 
 
+@pytest.mark.parametrize('password,expected', [('a' * 7, 422), ('a' * 8, 201)])
+def test_password_minimum_boundary(client, password, expected):
+    response = client.post(
+        '/auth/register', json={'email': 'boundary@example.com', 'name': 'A', 'password': password}
+    )
+    assert response.status_code == expected
+    if expected == 201:
+        assert client.post(
+            '/auth/login', json={'email': 'boundary@example.com', 'password': password}
+        ).status_code == 200
+
+
 def test_rotation_reuse_revokes_entire_family(client):
     first = register(client)
     rotated = client.post('/auth/refresh', json={'refresh_token': first['refresh_token']})

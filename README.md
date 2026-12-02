@@ -66,7 +66,7 @@ For concurrent deployment, replace SQLite with PostgreSQL. Do not treat SQLite's
 
 ## M1 review walkthrough
 
-1. Create an account with a password of at least 12 characters.
+1. Create an account with a password of at least 8 characters.
 2. Create a workspace, then add a project. The API creates its production environment.
 3. Open Settings and add a staging environment. Switch between light and dark appearance.
 4. Create another account in a separate session. It cannot access the first workspace or project.

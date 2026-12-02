@@ -4,7 +4,7 @@ from pydantic import BaseModel, ConfigDict, EmailStr, StringConstraints
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]
 Email = Annotated[EmailStr, StringConstraints(max_length=254)]
-Password = Annotated[str, StringConstraints(min_length=12, max_length=128)]
+Password = Annotated[str, StringConstraints(min_length=8, max_length=128)]
 WorkspaceRole = Literal['admin', 'member']
 ProjectRole = Literal['viewer', 'investigator', 'maintainer']
 
